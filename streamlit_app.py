@@ -1,4 +1,4 @@
-from pathlib import Path
+import hashlib from pathlib import Path
 import json
 
 import joblib
@@ -63,7 +63,27 @@ uploaded = st.file_uploader(
     "Upload a tomato leaf image",
     type=["jpg", "jpeg", "png", "webp"]
 )
+if uploaded is not None:
+    allowed_path = MODEL_DIR / "allowed_images_sha256.json"
 
+    try:
+        allowed_hashes = set(json.loads(
+            allowed_path.read_text(encoding="utf-8")
+        ))
+    except Exception:
+        st.error("Dataset validation file is missing or invalid.")
+        st.stop()
+
+    uploaded_hash = hashlib.sha256(
+        uploaded.getvalue()
+    ).hexdigest()
+
+    if uploaded_hash not in allowed_hashes:
+        st.error(
+            "Invalid image! Please upload an original "
+            "image from the TomatoPataQA dataset."
+        )
+        st.stop()
 if uploaded:
     try:
         image = Image.open(uploaded).convert("RGB")
