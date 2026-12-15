@@ -1,0 +1,1 @@
+[theme]\nbase = "light"\nprimaryColor = "#238636"\n\n[server]\nheadless = true\n

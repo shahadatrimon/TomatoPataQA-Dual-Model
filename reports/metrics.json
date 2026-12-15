@@ -1,0 +1,14 @@
+{
+  "random_forest": {
+    "Accuracy": 0.8962765957446809,
+    "Precision (Macro)": 0.8985495007067247,
+    "Recall (Macro)": 0.8962825607064018,
+    "F1-score (Macro)": 0.896527558119614
+  },
+  "cnn": {
+    "Accuracy": 0.8936170212765957,
+    "Precision (Macro)": 0.8943974100448614,
+    "Recall (Macro)": 0.8936335540838852,
+    "F1-score (Macro)": 0.8937199644639419
+  }
+}
